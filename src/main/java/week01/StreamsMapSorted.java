@@ -17,44 +17,45 @@ public class StreamsMapSorted {
                 new Task(4, "Update docs", "TODO", null),
                 new Task(5, "Deploy app", "DONE", 4)
         );
+
         System.out.println("====== 1 =======");
-        // Stampa tutti i titoli in ordine alfabetico.
+        // Print all titles in alphabetical order.
         tasks.stream()
                 .map(Task::title) // 'Fix login bug', 'Write README', 'Add tests', 'Update docs', 'Deploy app'
                 .sorted() // 'Add tests', 'Deploy app', 'Fix login bug', 'Update docs', 'Write README'
-                .forEach(System.out::println); // lo stesso
+                .forEach(System.out::println); // same as above
 
         System.out.println("====== 2 =======");
-        // Crea una List<String> con i titoli dei task "TODO", in ordine alfabetico, usando collect. Poi stampa la lista.
+        // Create a List<String> with the titles of "TODO" tasks, in alphabetical order, using collect. Then print the list.
         List<String> titles = tasks.stream()
-                .filter(t -> t.status().equals("TODO")) //  3 Task TODO
-                .map(Task::title)
-                .sorted() //  'Add tests', 'Update docs', 'Write README'
+                .filter(t -> t.status().equals("TODO")) // 3 TODO tasks
+                .map(Task::title) // 'Write README', 'Add tests', 'Update docs'
+                .sorted() // 'Add tests', 'Update docs', 'Write README'
                 .collect(Collectors.toList());
-        //  ['Add tests', 'Update docs', 'Write README']
+        // ['Add tests', 'Update docs', 'Write README']
 
-        titles.forEach(System.out::println); //  'Add tests', 'Update docs', 'Write README'
+        titles.forEach(System.out::println); // 'Add tests', 'Update docs', 'Write README'
 
         System.out.println("====== 3 =======");
-        // Stampa i titoli ordinati per id dal più alto al più basso.
+        // Print titles sorted by id, from highest to lowest.
         tasks.stream()
                 .sorted(Comparator.comparing(Task::id).reversed())
                 .map(Task::title)
                 .forEach(System.out::println);
         // Deploy app, Update docs, Add tests, Write README, Fix login bug
 
-        // Il titolo del primo task dell'utente 2,
-        // Oppure "No task".
+        // Title of the first task of user 2,
+        // or "No task" if there is none.
         System.out.println("====== 4.1 =======");
         String title = tasks.stream()
-                .filter(t -> t.userId() != null && t.userId() == 2)
+                .filter(t -> t.userId() != null && t.userId() == 2) // null check first to avoid NPE (unboxing)
                 .map(Task::title)
                 .findFirst()
                 .orElse("No task");
 
         System.out.println(title); // Add tests
 
-        // Poi prova con l'utente 3 (Luca)
+        // Same query with user 3 (Luca), who has no tasks.
         System.out.println("====== 4.2 =======");
         String title2 = tasks.stream()
                 .filter(t -> t.userId() != null && t.userId() == 3)
@@ -62,8 +63,6 @@ public class StreamsMapSorted {
                 .findFirst()
                 .orElse("No task");
 
-        System.out.println(title2); // "No task"
-
-
+        System.out.println(title2); // No task
     }
 }
