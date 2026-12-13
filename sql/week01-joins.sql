@@ -34,3 +34,7 @@ LEFT JOIN tasks ON users.id = tasks.user_id
 WHERE tasks.id IS NULL;
 -- Expected:
 -- Luca
+
+
+1. Il totale delle ore e la media delle ore di tutti i task (una riga sola).
+SELECT SUM(H)
